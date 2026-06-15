@@ -71,6 +71,10 @@
   .tab:hover{color:var(--ink); background:var(--line2)}
   .tab.active{color:var(--primary-d); border-bottom-color:var(--primary);}
   .tab.active .dot{opacity:1; background:var(--primary)}
+  .tab .badge{
+    min-width:18px; height:18px; padding:0 5px; border-radius:9px; font-size:10.5px; font-weight:800;
+    background:var(--rose); color:#fff; display:inline-grid; place-items:center;
+  }
 
   /* ---------- Content area ---------- */
   .content{flex:1; overflow:hidden; padding:16px 20px; position:relative;}
@@ -90,6 +94,7 @@
   .exp.csv{color:var(--primary-d); border-color:#CDEBDD; background:var(--primary-l)}
   .exp.pdf{color:var(--rose); border-color:#F6CDD6; background:var(--rose-l)}
   .exp .ic{font-size:13px}
+  .gst-note{font-size:11px; color:var(--amber); font-weight:700; background:var(--amber-l); padding:4px 9px; border-radius:20px}
 
   /* ---------- KPI cards ---------- */
   .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; flex:0 0 auto;}
@@ -102,7 +107,7 @@
   .kpi .lbl{font-size:11.5px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.3px}
   .kpi .val{font-size:22px; font-weight:800; letter-spacing:-.5px}
   .kpi .delta{font-size:11.5px; font-weight:700; margin-top:3px; display:flex; align-items:center; gap:4px}
-  .up{color:var(--primary)} .down{color:var(--rose)}
+  .up{color:var(--primary)} .down{color:var(--rose)} .warn{color:var(--amber)}
   .i-green{background:var(--primary-l); color:var(--primary-d)}
   .i-blue{background:var(--blue-l); color:var(--blue)}
   .i-amber{background:var(--amber-l); color:var(--amber)}
@@ -112,6 +117,9 @@
   /* ---------- Grid of cards ---------- */
   .grid{display:grid; gap:12px; flex:1; min-height:0;}
   .g-3{grid-template-columns:1.15fr 1.5fr 1.15fr;}
+  .g-today{grid-template-columns:1fr 1.35fr 1.05fr;}
+  .g-udhaar{grid-template-columns:1.7fr 1fr;}
+  .g-stock{grid-template-columns:1.3fr 1.1fr 1fr;}
   .g-gst{grid-template-columns:1.3fr 1.2fr 1.1fr;}
   .card{
     background:var(--card); border:1px solid var(--line); border-radius:12px; padding:13px 14px;
@@ -120,11 +128,12 @@
   .card .ch{display:flex; align-items:center; gap:8px; margin-bottom:10px;}
   .card .ch h3{font-size:13px; font-weight:800}
   .card .ch .tag{margin-left:auto; font-size:10.5px; font-weight:700; color:var(--muted); background:var(--line2); padding:3px 8px; border-radius:20px}
+  .card .ch .tag.danger{color:var(--rose); background:var(--rose-l)}
   .card-scroll{overflow:auto; min-height:0; flex:1; margin:-2px; padding:2px}
   .card-scroll::-webkit-scrollbar{width:5px}
   .card-scroll::-webkit-scrollbar-thumb{background:#CBD5E1; border-radius:4px}
 
-  /* ---------- Donut (payment mode) ---------- */
+  /* ---------- Donut ---------- */
   .donut-wrap{display:flex; align-items:center; gap:14px}
   .donut{width:108px; height:108px; border-radius:50%; flex:0 0 108px; position:relative;}
   .donut::after{content:""; position:absolute; inset:18px; background:var(--card); border-radius:50%;}
@@ -147,8 +156,9 @@
   .pname{display:flex; align-items:center}
   .muted{color:var(--muted); font-weight:600}
   .pos{color:var(--primary); font-weight:700}
+  .neg{color:var(--rose); font-weight:700}
 
-  /* ---------- Bars (categories) ---------- */
+  /* ---------- Bars ---------- */
   .bars{display:flex; flex-direction:column; gap:11px}
   .bar-row .bl{display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px}
   .bar-row .bl .nm{font-weight:700}
@@ -158,9 +168,10 @@
   .fill.b{background:linear-gradient(90deg,var(--blue),#5B8DF6)}
   .fill.v{background:linear-gradient(90deg,var(--violet),#A06BF5)}
   .fill.a{background:linear-gradient(90deg,var(--amber),#F0A93C)}
+  .fill.r{background:linear-gradient(90deg,var(--rose),#F2607E)}
   .sub-chip{font-size:10px; color:var(--muted); font-weight:600; margin-top:4px}
 
-  /* ---------- Customer summary mini stats ---------- */
+  /* ---------- Mini stats ---------- */
   .mini-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px}
   .mini{background:var(--line2); border-radius:9px; padding:9px 10px}
   .mini .m-lbl{font-size:10.5px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.3px}
@@ -173,8 +184,37 @@
   .row-line .k{font-weight:600; color:var(--ink); display:flex; align-items:center; gap:7px}
   .row-line .v{font-weight:800}
 
-  /* ---------- GST specific ---------- */
-  .gst-note{font-size:11px; color:var(--muted); font-weight:600; background:var(--amber-l); color:var(--amber); padding:3px 9px; border-radius:20px}
+  /* ---------- Action / alert list (daily needs) ---------- */
+  .alist{display:flex; flex-direction:column; gap:8px}
+  .arow{
+    display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px;
+    background:var(--line2); border-left:3px solid var(--faint);
+  }
+  .arow.r{background:var(--rose-l); border-left-color:var(--rose)}
+  .arow.a{background:var(--amber-l); border-left-color:var(--amber)}
+  .arow.g{background:var(--primary-l); border-left-color:var(--primary)}
+  .arow .aico{width:30px; height:30px; border-radius:8px; display:grid; place-items:center; font-size:15px; background:#fff; flex:0 0 30px}
+  .arow .atxt{flex:1; min-width:0}
+  .arow .atxt b{font-size:12.5px; font-weight:800; display:block}
+  .arow .atxt span{font-size:11px; color:var(--muted); font-weight:600}
+  .arow .aval{font-size:14px; font-weight:800; text-align:right}
+  .arow .aval small{display:block; font-size:10px; font-weight:700; color:var(--muted)}
+  .go{font-size:13px; color:var(--faint); font-weight:800}
+
+  /* ---------- Status pills ---------- */
+  .st{font-size:10px; font-weight:800; padding:3px 8px; border-radius:6px; white-space:nowrap}
+  .st.danger{background:var(--rose-l); color:var(--rose)}
+  .st.warnp{background:var(--amber-l); color:var(--amber)}
+  .st.okp{background:var(--primary-l); color:var(--primary-d)}
+  .st.bluep{background:var(--blue-l); color:var(--blue)}
+  .remind{
+    font-size:10.5px; font-weight:800; padding:4px 9px; border-radius:7px; cursor:pointer;
+    background:var(--primary-l); color:var(--primary-d); border:1px solid #CDEBDD;
+  }
+  .remind:hover{background:var(--primary); color:#fff}
+  .avatar{width:22px; height:22px; border-radius:50%; background:var(--blue-l); color:var(--blue); font-size:10px; font-weight:800; display:inline-grid; place-items:center; margin-right:8px; flex:0 0 22px}
+
+  /* ---------- GST pills ---------- */
   .tax-card{display:flex; flex-direction:column; gap:8px}
   .tax-line{display:flex; align-items:center; justify-content:space-between; padding:8px 11px; border-radius:9px; background:var(--line2); font-size:12.5px}
   .tax-line .lab{font-weight:700; display:flex; align-items:center; gap:8px}
@@ -220,252 +260,296 @@
     </div>
     <div class="control"><span class="ic">🏬</span> Sharma Kirana &amp; General Store <span class="ic">▾</span></div>
     <div class="spacer"></div>
-    <div class="control range"><span class="ic">📅</span> 01 May – 31 May 2026 <span class="ic">▾</span></div>
+    <div class="control range"><span class="ic">📅</span> Today · 15 Jun 2026 <span class="ic">▾</span></div>
     <div class="control"><span class="ic">📍</span> All Outlets <span class="ic">▾</span></div>
     <button class="btn-refresh" title="Refresh">⟳</button>
   </header>
 
   <!-- TABS -->
   <nav class="tabs" id="tabs">
-    <button class="tab active" data-tab="online"><span class="dot"></span>Online Store</button>
-    <button class="tab" data-tab="offline"><span class="dot"></span>Offline Store</button>
-    <button class="tab" data-tab="full"><span class="dot"></span>Full Store</button>
-    <button class="tab" data-tab="gst"><span class="dot"></span>GST Filing</button>
+    <button class="tab active" data-tab="today"><span class="dot"></span>Today</button>
+    <button class="tab" data-tab="udhaar"><span class="dot"></span>Udhaar Khata <span class="badge">12</span></button>
+    <button class="tab" data-tab="stock"><span class="dot"></span>Stock &amp; Suppliers <span class="badge">23</span></button>
+    <button class="tab" data-tab="gst"><span class="dot"></span>GST &amp; Sales</button>
   </nav>
 
   <!-- CONTENT -->
   <main class="content">
 
-    <!-- ================= ONLINE ================= -->
-    <section class="panel active" id="panel-online">
+    <!-- ================= TODAY ================= -->
+    <section class="panel active" id="panel-today">
       <div class="panel-head">
-        <h2>Online Store Report</h2>
-        <span class="sub">· App &amp; web orders, home delivery and pickup</span>
+        <h2>Aaj Ka Hisaab · Today's Report</h2>
+        <span class="sub">· Live till 6:40 PM · sales, cash &amp; things that need you now</span>
         <div class="spacer"></div>
         <div class="exports">
-          <button class="exp csv" data-export="csv" data-report="Online"><span class="ic">⤓</span> CSV</button>
-          <button class="exp pdf" data-export="pdf" data-report="Online"><span class="ic">⎙</span> PDF</button>
+          <button class="exp csv" data-export="csv" data-report="Today"><span class="ic">⤓</span> CSV</button>
+          <button class="exp pdf" data-export="pdf" data-report="Today"><span class="ic">⎙</span> PDF</button>
         </div>
       </div>
 
       <div class="kpis">
-        <div class="kpi"><div class="top"><div class="ico i-green">₹</div><div class="lbl">Revenue</div></div><div class="val">₹4,86,200</div><div class="delta up">▲ 14.2% vs last month</div></div>
-        <div class="kpi"><div class="top"><div class="ico i-blue">🛒</div><div class="lbl">Orders</div></div><div class="val">1,284</div><div class="delta up">▲ 9.6% · AOV ₹379</div></div>
-        <div class="kpi"><div class="top"><div class="ico i-rose">↩</div><div class="lbl">Returns</div></div><div class="val">38</div><div class="delta down">▼ 2.1% · ₹11,400</div></div>
-        <div class="kpi"><div class="top"><div class="ico i-violet">✓</div><div class="lbl">Net Sales</div></div><div class="val">₹4,74,800</div><div class="delta up">▲ 13.8% net of returns</div></div>
+        <div class="kpi"><div class="top"><div class="ico i-green">₹</div><div class="lbl">Today's Sales</div></div><div class="val">₹38,420</div><div class="delta up">▲ 8.4% vs yesterday</div></div>
+        <div class="kpi"><div class="top"><div class="ico i-amber">💵</div><div class="lbl">Cash in Hand</div></div><div class="val">₹14,260</div><div class="delta warn">drawer · ₹5,000 deposited</div></div>
+        <div class="kpi"><div class="top"><div class="ico i-blue">📲</div><div class="lbl">UPI / QR</div></div><div class="val">₹18,420</div><div class="delta up">132 txns · auto-settled</div></div>
+        <div class="kpi"><div class="top"><div class="ico i-violet">🧾</div><div class="lbl">Bills Today</div></div><div class="val">142</div><div class="delta up">ATV ₹271 · 96 customers</div></div>
       </div>
 
-      <div class="grid g-3">
-        <!-- Payment mode -->
+      <div class="grid g-today">
+        <!-- Collection split + cash reconciliation -->
         <div class="card">
-          <div class="ch"><h3>Payment Mode</h3><span class="tag">1,284 orders</span></div>
+          <div class="ch"><h3>Today's Collection</h3><span class="tag">₹38,420</span></div>
           <div class="donut-wrap">
-            <div class="donut" style="background:conic-gradient(var(--primary) 0 52%, var(--blue) 52% 73%, var(--violet) 73% 86%, var(--amber) 86% 95%, var(--rose) 95% 100%)">
-              <div class="center"><div><b>₹4.86L</b><small>collected</small></div></div>
+            <div class="donut" style="background:conic-gradient(var(--blue) 0 48%, var(--amber) 48% 85%, var(--violet) 85% 93%, var(--rose) 93% 100%)">
+              <div class="center"><div><b>₹38.4K</b><small>collected</small></div></div>
             </div>
             <div class="legend">
-              <div class="leg"><span class="sw" style="background:var(--primary)"></span><span class="nm">UPI</span><span class="pc">52%</span><span class="amt">₹2,52,824</span></div>
-              <div class="leg"><span class="sw" style="background:var(--blue)"></span><span class="nm">Cards</span><span class="pc">21%</span><span class="amt">₹1,02,102</span></div>
-              <div class="leg"><span class="sw" style="background:var(--violet)"></span><span class="nm">Net Banking</span><span class="pc">13%</span><span class="amt">₹63,206</span></div>
-              <div class="leg"><span class="sw" style="background:var(--amber)"></span><span class="nm">Wallet</span><span class="pc">9%</span><span class="amt">₹43,758</span></div>
-              <div class="leg"><span class="sw" style="background:var(--rose)"></span><span class="nm">COD</span><span class="pc">5%</span><span class="amt">₹24,310</span></div>
+              <div class="leg"><span class="sw" style="background:var(--blue)"></span><span class="nm">UPI / QR</span><span class="pc">48%</span><span class="amt">₹18,420</span></div>
+              <div class="leg"><span class="sw" style="background:var(--amber)"></span><span class="nm">Cash</span><span class="pc">37%</span><span class="amt">₹14,260</span></div>
+              <div class="leg"><span class="sw" style="background:var(--violet)"></span><span class="nm">Card</span><span class="pc">8%</span><span class="amt">₹3,080</span></div>
+              <div class="leg"><span class="sw" style="background:var(--rose)"></span><span class="nm">Udhaar (credit)</span><span class="pc">7%</span><span class="amt">₹2,660</span></div>
             </div>
           </div>
-          <div class="ch" style="margin:12px 0 8px"><h3>Customer Summary</h3></div>
-          <div class="mini-grid">
-            <div class="mini"><div class="m-lbl">New</div><div class="m-val">486</div><div class="m-sub">38% of buyers</div></div>
-            <div class="mini"><div class="m-lbl">Returning</div><div class="m-val">798</div><div class="m-sub">62% · repeat rate</div></div>
+          <div class="ch" style="margin:12px 0 8px"><h3>Day Closing</h3></div>
+          <div class="row-line"><span class="k">Opening cash</span><span class="v">₹6,100</span></div>
+          <div class="row-line"><span class="k">Cash sales − deposit</span><span class="v">₹8,160</span></div>
+          <div class="row-line"><span class="k">Expected drawer</span><span class="v" style="color:var(--primary-d)">₹14,260</span></div>
+        </div>
+
+        <!-- Needs your attention (the daily-need command center) -->
+        <div class="card">
+          <div class="ch"><h3>Needs Your Attention</h3><span class="tag danger">4 urgent</span></div>
+          <div class="card-scroll">
+            <div class="alist">
+              <div class="arow r">
+                <div class="aico">🔴</div>
+                <div class="atxt"><b>Udhaar overdue</b><span>12 customers haven't paid in 30+ days</span></div>
+                <div class="aval">₹18,600<small>collect</small></div>
+                <span class="go">›</span>
+              </div>
+              <div class="arow r">
+                <div class="aico">📦</div>
+                <div class="atxt"><b>Reorder now</b><span>9 fast-movers out of stock, 14 running low</span></div>
+                <div class="aval">23 items<small>reorder</small></div>
+                <span class="go">›</span>
+              </div>
+              <div class="arow a">
+                <div class="aico">⏳</div>
+                <div class="atxt"><b>Supplier payment due</b><span>Britannia distributor · due in 3 days</span></div>
+                <div class="aval">₹42,000<small>pay by 18 Jun</small></div>
+                <span class="go">›</span>
+              </div>
+              <div class="arow a">
+                <div class="aico">📅</div>
+                <div class="atxt"><b>Near expiry</b><span>14 items expiring within 30 days · clear or return</span></div>
+                <div class="aval">₹6,840<small>stock value</small></div>
+                <span class="go">›</span>
+              </div>
+              <div class="arow g">
+                <div class="aico">🎁</div>
+                <div class="atxt"><b>Scheme available</b><span>Buy 10 cartons Maggi · get 1 free this week</span></div>
+                <div class="aval">Save ₹1,140<small>distributor</small></div>
+                <span class="go">›</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Top products -->
+        <!-- Selling now -->
         <div class="card">
-          <div class="ch"><h3>Top Products</h3><span class="tag">by revenue</span></div>
+          <div class="ch"><h3>Selling Today</h3><span class="tag">top movers</span></div>
           <div class="card-scroll">
             <table>
-              <thead><tr><th>Product</th><th class="num">Units</th><th class="num">Revenue</th><th class="num">Share</th></tr></thead>
+              <thead><tr><th>Product</th><th class="num">Qty</th><th class="num">Sale</th></tr></thead>
               <tbody>
-                <tr><td class="pname"><span class="rank">1</span>Aashirvaad Atta 5kg</td><td class="num">214</td><td class="num">₹58,316</td><td class="num pos">12.0%</td></tr>
-                <tr><td class="pname"><span class="rank">2</span>Amul Gold Milk 1L</td><td class="num">642</td><td class="num">₹43,656</td><td class="num pos">9.0%</td></tr>
-                <tr><td class="pname"><span class="rank">3</span>Tata Salt 1kg</td><td class="num">388</td><td class="num">₹38,800</td><td class="num pos">8.0%</td></tr>
-                <tr><td class="pname"><span class="rank">4</span>Fortune Oil 1L</td><td class="num">176</td><td class="num">₹31,680</td><td class="num pos">6.5%</td></tr>
-                <tr><td class="pname"><span class="rank">5</span>Maggi Noodles 12-pk</td><td class="num">248</td><td class="num">₹29,760</td><td class="num pos">6.1%</td></tr>
-                <tr><td class="pname"><span class="rank">6</span>Surf Excel 1kg</td><td class="num">132</td><td class="num">₹26,400</td><td class="num pos">5.4%</td></tr>
-                <tr><td class="pname"><span class="rank">7</span>Red Label Tea 500g</td><td class="num">158</td><td class="num">₹39,500</td><td class="num pos">8.1%</td></tr>
+                <tr><td class="pname"><span class="rank">1</span>Amul Gold Milk 1L</td><td class="num">86</td><td class="num">₹5,848</td></tr>
+                <tr><td class="pname"><span class="rank">2</span>Bread &amp; Eggs</td><td class="num">64</td><td class="num">₹3,520</td></tr>
+                <tr><td class="pname"><span class="rank">3</span>Loose Sugar (kg)</td><td class="num">48</td><td class="num">₹2,160</td></tr>
+                <tr><td class="pname"><span class="rank">4</span>Maggi Noodles</td><td class="num">72</td><td class="num">₹2,160</td></tr>
+                <tr><td class="pname"><span class="rank">5</span>Tata Salt 1kg</td><td class="num">38</td><td class="num">₹3,800</td></tr>
+                <tr><td class="pname"><span class="rank">6</span>Parle-G</td><td class="num">95</td><td class="num">₹1,900</td></tr>
+                <tr><td class="pname"><span class="rank">7</span>Surf Excel 1kg</td><td class="num">22</td><td class="num">₹4,400</td></tr>
               </tbody>
             </table>
-          </div>
-        </div>
-
-        <!-- Categories + GST mini -->
-        <div class="card">
-          <div class="ch"><h3>Top Categories</h3><span class="tag">sub-cats</span></div>
-          <div class="bars">
-            <div class="bar-row"><div class="bl"><span class="nm">Staples &amp; Grains</span><span class="vv">₹1,41,000</span></div><div class="track"><div class="fill" style="width:92%"></div></div><div class="sub-chip">Atta · Rice · Pulses</div></div>
-            <div class="bar-row"><div class="bl"><span class="nm">Dairy &amp; Beverages</span><span class="vv">₹1,07,000</span></div><div class="track"><div class="fill b" style="width:70%"></div></div><div class="sub-chip">Milk · Tea · Curd</div></div>
-            <div class="bar-row"><div class="bl"><span class="nm">Snacks &amp; Packaged</span><span class="vv">₹82,000</span></div><div class="track"><div class="fill v" style="width:54%"></div></div><div class="sub-chip">Biscuits · Noodles</div></div>
-            <div class="bar-row"><div class="bl"><span class="nm">Home &amp; Cleaning</span><span class="vv">₹61,000</span></div><div class="track"><div class="fill a" style="width:40%"></div></div><div class="sub-chip">Detergent · Soap</div></div>
-          </div>
-          <div class="ch" style="margin:13px 0 8px"><h3>GST Collected</h3></div>
-          <div class="row-line"><span class="k">Taxable value</span><span class="v">₹4,11,694</span></div>
-          <div class="row-line"><span class="k"><span class="pill c">CGST</span>+<span class="pill s">SGST</span></span><span class="v">₹74,506</span></div>
-          <div class="row-line"><span class="k">Effective rate</span><span class="v">~15.3%</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= OFFLINE ================= -->
-    <section class="panel" id="panel-offline">
-      <div class="panel-head">
-        <h2>Offline Store Report</h2>
-        <span class="sub">· In-store counter / POS billing &amp; walk-ins</span>
-        <div class="spacer"></div>
-        <div class="exports">
-          <button class="exp csv" data-export="csv" data-report="Offline"><span class="ic">⤓</span> CSV</button>
-          <button class="exp pdf" data-export="pdf" data-report="Offline"><span class="ic">⎙</span> PDF</button>
-        </div>
-      </div>
-
-      <div class="kpis">
-        <div class="kpi"><div class="top"><div class="ico i-green">₹</div><div class="lbl">Revenue</div></div><div class="val">₹6,12,540</div><div class="delta up">▲ 6.8% vs last month</div></div>
-        <div class="kpi"><div class="top"><div class="ico i-blue">🧾</div><div class="lbl">Bills</div></div><div class="val">2,946</div><div class="delta up">▲ 4.1% · ATV ₹208</div></div>
-        <div class="kpi"><div class="top"><div class="ico i-rose">↩</div><div class="lbl">Returns</div></div><div class="val">21</div><div class="delta down">▼ 0.7% · ₹4,360</div></div>
-        <div class="kpi"><div class="top"><div class="ico i-violet">✓</div><div class="lbl">Net Sales</div></div><div class="val">₹6,08,180</div><div class="delta up">▲ 6.6% net of returns</div></div>
-      </div>
-
-      <div class="grid g-3">
-        <div class="card">
-          <div class="ch"><h3>Payment Mode</h3><span class="tag">2,946 bills</span></div>
-          <div class="donut-wrap">
-            <div class="donut" style="background:conic-gradient(var(--amber) 0 44%, var(--primary) 44% 86%, var(--blue) 86% 100%)">
-              <div class="center"><div><b>₹6.12L</b><small>collected</small></div></div>
-            </div>
-            <div class="legend">
-              <div class="leg"><span class="sw" style="background:var(--amber)"></span><span class="nm">Cash</span><span class="pc">44%</span><span class="amt">₹2,69,518</span></div>
-              <div class="leg"><span class="sw" style="background:var(--primary)"></span><span class="nm">UPI / QR</span><span class="pc">42%</span><span class="amt">₹2,57,267</span></div>
-              <div class="leg"><span class="sw" style="background:var(--blue)"></span><span class="nm">Card (Swipe)</span><span class="pc">14%</span><span class="amt">₹85,755</span></div>
-            </div>
-          </div>
-          <div class="ch" style="margin:12px 0 8px"><h3>Customer Summary</h3></div>
-          <div class="mini-grid">
-            <div class="mini"><div class="m-lbl">Walk-ins</div><div class="m-val">2,946</div><div class="m-sub">avg 95 / day</div></div>
-            <div class="mini"><div class="m-lbl">Loyalty Members</div><div class="m-val">612</div><div class="m-sub">21% billed</div></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="ch"><h3>Top Products</h3><span class="tag">by revenue</span></div>
-          <div class="card-scroll">
-            <table>
-              <thead><tr><th>Product</th><th class="num">Units</th><th class="num">Revenue</th><th class="num">Share</th></tr></thead>
-              <tbody>
-                <tr><td class="pname"><span class="rank">1</span>Loose Sugar (kg)</td><td class="num">1,120</td><td class="num">₹50,400</td><td class="num pos">8.2%</td></tr>
-                <tr><td class="pname"><span class="rank">2</span>Amul Butter 500g</td><td class="num">486</td><td class="num">₹1,21,500</td><td class="num pos">19.8%</td></tr>
-                <tr><td class="pname"><span class="rank">3</span>Aashirvaad Atta 5kg</td><td class="num">298</td><td class="num">₹81,182</td><td class="num pos">13.3%</td></tr>
-                <tr><td class="pname"><span class="rank">4</span>Parle-G (family)</td><td class="num">912</td><td class="num">₹27,360</td><td class="num pos">4.5%</td></tr>
-                <tr><td class="pname"><span class="rank">5</span>Tata Salt 1kg</td><td class="num">540</td><td class="num">₹54,000</td><td class="num pos">8.8%</td></tr>
-                <tr><td class="pname"><span class="rank">6</span>Colgate 200g</td><td class="num">214</td><td class="num">₹21,400</td><td class="num pos">3.5%</td></tr>
-                <tr><td class="pname"><span class="rank">7</span>Bisleri 1L (case)</td><td class="num">176</td><td class="num">₹31,680</td><td class="num pos">5.2%</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="ch"><h3>Top Categories</h3><span class="tag">sub-cats</span></div>
-          <div class="bars">
-            <div class="bar-row"><div class="bl"><span class="nm">Staples &amp; Grains</span><span class="vv">₹1,98,000</span></div><div class="track"><div class="fill" style="width:95%"></div></div><div class="sub-chip">Atta · Sugar · Rice</div></div>
-            <div class="bar-row"><div class="bl"><span class="nm">Dairy</span><span class="vv">₹1,52,000</span></div><div class="track"><div class="fill b" style="width:73%"></div></div><div class="sub-chip">Butter · Milk · Paneer</div></div>
-            <div class="bar-row"><div class="bl"><span class="nm">Snacks &amp; Packaged</span><span class="vv">₹98,000</span></div><div class="track"><div class="fill v" style="width:47%"></div></div><div class="sub-chip">Biscuits · Namkeen</div></div>
-            <div class="bar-row"><div class="bl"><span class="nm">Personal Care</span><span class="vv">₹74,000</span></div><div class="track"><div class="fill a" style="width:36%"></div></div><div class="sub-chip">Oral · Soap · Shampoo</div></div>
-          </div>
-          <div class="ch" style="margin:13px 0 8px"><h3>GST Collected</h3></div>
-          <div class="row-line"><span class="k">Taxable value</span><span class="v">₹5,38,012</span></div>
-          <div class="row-line"><span class="k"><span class="pill c">CGST</span>+<span class="pill s">SGST</span></span><span class="v">₹74,528</span></div>
-          <div class="row-line"><span class="k">Effective rate</span><span class="v">~12.2%</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= FULL STORE ================= -->
-    <section class="panel" id="panel-full">
-      <div class="panel-head">
-        <h2>Full Store Report</h2>
-        <span class="sub">· Combined online + offline performance</span>
-        <div class="spacer"></div>
-        <div class="exports">
-          <button class="exp csv" data-export="csv" data-report="Full Store"><span class="ic">⤓</span> CSV</button>
-          <button class="exp pdf" data-export="pdf" data-report="Full Store"><span class="ic">⎙</span> PDF</button>
-        </div>
-      </div>
-
-      <div class="kpis">
-        <div class="kpi"><div class="top"><div class="ico i-green">₹</div><div class="lbl">Total Revenue</div></div><div class="val">₹10,98,740</div><div class="delta up">▲ 10.1% vs last month</div></div>
-        <div class="kpi"><div class="top"><div class="ico i-blue">🛒</div><div class="lbl">Orders + Bills</div></div><div class="val">4,230</div><div class="delta up">▲ 5.8% · blended AOV ₹260</div></div>
-        <div class="kpi"><div class="top"><div class="ico i-rose">↩</div><div class="lbl">Returns</div></div><div class="val">59</div><div class="delta down">▼ 1.3% · ₹15,760</div></div>
-        <div class="kpi"><div class="top"><div class="ico i-violet">✓</div><div class="lbl">Net Sales</div></div><div class="val">₹10,82,980</div><div class="delta up">▲ 9.9% net of returns</div></div>
-      </div>
-
-      <div class="grid g-3">
-        <div class="card">
-          <div class="ch"><h3>Channel Split</h3><span class="tag">revenue</span></div>
-          <div class="donut-wrap">
-            <div class="donut" style="background:conic-gradient(var(--blue) 0 56%, var(--primary) 56% 100%)">
-              <div class="center"><div><b>₹10.9L</b><small>total</small></div></div>
-            </div>
-            <div class="legend">
-              <div class="leg"><span class="sw" style="background:var(--blue)"></span><span class="nm">Offline</span><span class="pc">56%</span><span class="amt">₹6,12,540</span></div>
-              <div class="leg"><span class="sw" style="background:var(--primary)"></span><span class="nm">Online</span><span class="pc">44%</span><span class="amt">₹4,86,200</span></div>
-            </div>
-          </div>
-          <div class="ch" style="margin:12px 0 8px"><h3>Combined Payment Mode</h3></div>
-          <div class="bars">
-            <div class="bar-row"><div class="bl"><span class="nm">UPI / QR</span><span class="vv">46%</span></div><div class="track"><div class="fill" style="width:46%"></div></div></div>
-            <div class="bar-row"><div class="bl"><span class="nm">Cash</span><span class="vv">25%</span></div><div class="track"><div class="fill a" style="width:25%"></div></div></div>
-            <div class="bar-row"><div class="bl"><span class="nm">Cards</span><span class="vv">17%</span></div><div class="track"><div class="fill b" style="width:17%"></div></div></div>
-            <div class="bar-row"><div class="bl"><span class="nm">Net Banking + Wallet + COD</span><span class="vv">12%</span></div><div class="track"><div class="fill v" style="width:12%"></div></div></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="ch"><h3>Top Products (All Channels)</h3><span class="tag">by revenue</span></div>
-          <div class="card-scroll">
-            <table>
-              <thead><tr><th>Product</th><th class="num">Units</th><th class="num">Revenue</th><th class="num">Channel</th></tr></thead>
-              <tbody>
-                <tr><td class="pname"><span class="rank">1</span>Aashirvaad Atta 5kg</td><td class="num">512</td><td class="num">₹1,39,498</td><td class="num muted">Both</td></tr>
-                <tr><td class="pname"><span class="rank">2</span>Amul Butter 500g</td><td class="num">534</td><td class="num">₹1,33,500</td><td class="num muted">Offline</td></tr>
-                <tr><td class="pname"><span class="rank">3</span>Tata Salt 1kg</td><td class="num">928</td><td class="num">₹92,800</td><td class="num muted">Both</td></tr>
-                <tr><td class="pname"><span class="rank">4</span>Amul Gold Milk 1L</td><td class="num">1,084</td><td class="num">₹73,712</td><td class="num muted">Both</td></tr>
-                <tr><td class="pname"><span class="rank">5</span>Loose Sugar (kg)</td><td class="num">1,120</td><td class="num">₹50,400</td><td class="num muted">Offline</td></tr>
-                <tr><td class="pname"><span class="rank">6</span>Red Label Tea 500g</td><td class="num">298</td><td class="num">₹74,500</td><td class="num muted">Online</td></tr>
-                <tr><td class="pname"><span class="rank">7</span>Fortune Oil 1L</td><td class="num">312</td><td class="num">₹56,160</td><td class="num muted">Both</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="ch"><h3>Top Categories</h3><span class="tag">combined</span></div>
-          <div class="bars">
-            <div class="bar-row"><div class="bl"><span class="nm">Staples &amp; Grains</span><span class="vv">₹3,39,000</span></div><div class="track"><div class="fill" style="width:96%"></div></div><div class="sub-chip">31% of revenue</div></div>
-            <div class="bar-row"><div class="bl"><span class="nm">Dairy &amp; Beverages</span><span class="vv">₹2,59,000</span></div><div class="track"><div class="fill b" style="width:73%"></div></div><div class="sub-chip">24% of revenue</div></div>
-            <div class="bar-row"><div class="bl"><span class="nm">Snacks &amp; Packaged</span><span class="vv">₹1,80,000</span></div><div class="track"><div class="fill v" style="width:51%"></div></div><div class="sub-chip">16% of revenue</div></div>
-            <div class="bar-row"><div class="bl"><span class="nm">Home &amp; Personal Care</span><span class="vv">₹1,35,000</span></div><div class="track"><div class="fill a" style="width:38%"></div></div><div class="sub-chip">12% of revenue</div></div>
-          </div>
-          <div class="ch" style="margin:13px 0 8px"><h3>Customer Summary</h3></div>
-          <div class="mini-grid">
-            <div class="mini"><div class="m-lbl">Total Buyers</div><div class="m-val">3,744</div><div class="m-sub">online + walk-in</div></div>
-            <div class="mini"><div class="m-lbl">Repeat Rate</div><div class="m-val">58%</div><div class="m-sub">▲ 4 pts MoM</div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= GST FILING ================= -->
+    <!-- ================= UDHAAR KHATA ================= -->
+    <section class="panel" id="panel-udhaar">
+      <div class="panel-head">
+        <h2>Udhaar Khata · Customer Credit</h2>
+        <span class="sub">· Who owes you, how old it is, and one-tap payment reminders</span>
+        <div class="spacer"></div>
+        <div class="exports">
+          <button class="exp csv" data-export="csv" data-report="Udhaar Khata"><span class="ic">⤓</span> CSV</button>
+          <button class="exp pdf" data-export="pdf" data-report="Udhaar Khata"><span class="ic">⎙</span> PDF</button>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="top"><div class="ico i-green">₹</div><div class="lbl">Total Receivable</div></div><div class="val">₹62,400</div><div class="delta warn">from 28 customers</div></div>
+        <div class="kpi"><div class="top"><div class="ico i-rose">⚠</div><div class="lbl">Overdue (30+ days)</div></div><div class="val">₹18,600</div><div class="delta down">▲ 12 customers</div></div>
+        <div class="kpi"><div class="top"><div class="ico i-blue">📥</div><div class="lbl">Collected This Month</div></div><div class="val">₹47,300</div><div class="delta up">▲ 18% vs last month</div></div>
+        <div class="kpi"><div class="top"><div class="ico i-violet">⏱</div><div class="lbl">Avg Days to Pay</div></div><div class="val">21 days</div><div class="delta up">▼ 3 days faster</div></div>
+      </div>
+
+      <div class="grid g-udhaar">
+        <!-- Ledger -->
+        <div class="card">
+          <div class="ch"><h3>Customer Ledger</h3><span class="tag">highest dues first</span></div>
+          <div class="card-scroll">
+            <table>
+              <thead><tr><th>Customer</th><th>Phone</th><th class="num">Balance</th><th class="num">Last Paid</th><th>Status</th><th class="num">Remind</th></tr></thead>
+              <tbody>
+                <tr><td class="pname"><span class="avatar">RV</span>Ramesh Verma</td><td class="muted">98•••210</td><td class="num neg">₹6,250</td><td class="num muted">42 d ago</td><td><span class="st danger">Overdue</span></td><td class="num"><span class="remind">Send</span></td></tr>
+                <tr><td class="pname"><span class="avatar">SK</span>Sunil Kumar</td><td class="muted">97•••884</td><td class="num neg">₹4,800</td><td class="num muted">38 d ago</td><td><span class="st danger">Overdue</span></td><td class="num"><span class="remind">Send</span></td></tr>
+                <tr><td class="pname"><span class="avatar">MA</span>Meena Aunty</td><td class="num neg">₹3,420</td><td class="muted">96•••117</td><td class="num muted">9 d ago</td><td><span class="st warnp">Due soon</span></td><td class="num"><span class="remind">Send</span></td></tr>
+                <tr><td class="pname"><span class="avatar">AP</span>Anil Provision</td><td class="muted">90•••552</td><td class="num neg">₹3,100</td><td class="num muted">31 d ago</td><td><span class="st danger">Overdue</span></td><td class="num"><span class="remind">Send</span></td></tr>
+                <tr><td class="pname"><span class="avatar">JS</span>Jyoti Sharma</td><td class="muted">88•••903</td><td class="num neg">₹2,650</td><td class="num muted">5 d ago</td><td><span class="st okp">On track</span></td><td class="num"><span class="remind">Send</span></td></tr>
+                <tr><td class="pname"><span class="avatar">DT</span>Deepak Tiwari</td><td class="muted">99•••446</td><td class="num neg">₹2,400</td><td class="num muted">34 d ago</td><td><span class="st danger">Overdue</span></td><td class="num"><span class="remind">Send</span></td></tr>
+                <tr><td class="pname"><span class="avatar">PG</span>Pooja General</td><td class="muted">70•••218</td><td class="num neg">₹1,980</td><td class="num muted">12 d ago</td><td><span class="st warnp">Due soon</span></td><td class="num"><span class="remind">Send</span></td></tr>
+                <tr><td class="pname"><span class="avatar">KH</span>Karan Hotel</td><td class="muted">81•••337</td><td class="num neg">₹1,750</td><td class="num muted">3 d ago</td><td><span class="st okp">On track</span></td><td class="num"><span class="remind">Send</span></td></tr>
+                <tr><td class="pname"><span class="avatar">RB</span>Rakesh Bhai</td><td class="muted">76•••190</td><td class="num neg">₹1,500</td><td class="num muted">40 d ago</td><td><span class="st danger">Overdue</span></td><td class="num"><span class="remind">Send</span></td></tr>
+                <tr><td class="pname"><span class="avatar">NS</span>Neha Stores</td><td class="muted">63•••705</td><td class="num neg">₹1,240</td><td class="num muted">8 d ago</td><td><span class="st okp">On track</span></td><td class="num"><span class="remind">Send</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Aging + actions -->
+        <div class="card">
+          <div class="ch"><h3>Receivables Aging</h3><span class="tag">₹62,400</span></div>
+          <div class="bars">
+            <div class="bar-row"><div class="bl"><span class="nm">0–15 days</span><span class="vv">₹26,400</span></div><div class="track"><div class="fill" style="width:42%"></div></div></div>
+            <div class="bar-row"><div class="bl"><span class="nm">16–30 days</span><span class="vv">₹17,400</span></div><div class="track"><div class="fill a" style="width:28%"></div></div></div>
+            <div class="bar-row"><div class="bl"><span class="nm">31–60 days</span><span class="vv">₹12,800</span></div><div class="track"><div class="fill r" style="width:20%"></div></div></div>
+            <div class="bar-row"><div class="bl"><span class="nm">60+ days</span><span class="vv">₹5,800</span></div><div class="track"><div class="fill r" style="width:10%"></div></div></div>
+          </div>
+          <div class="ch" style="margin:14px 0 8px"><h3>Quick Actions</h3></div>
+          <div class="alist">
+            <div class="arow r">
+              <div class="aico">📲</div>
+              <div class="atxt"><b>Send WhatsApp reminder</b><span>to all 12 overdue customers</span></div>
+              <span class="remind">Send all</span>
+            </div>
+            <div class="arow g">
+              <div class="aico">🔗</div>
+              <div class="atxt"><b>Share UPI pay-link</b><span>auto-fills the exact balance due</span></div>
+              <span class="remind">Create</span>
+            </div>
+          </div>
+          <div class="ch" style="margin:13px 0 8px"><h3>Summary</h3></div>
+          <div class="mini-grid">
+            <div class="mini"><div class="m-lbl">On Credit</div><div class="m-val">28</div><div class="m-sub">of 96 regulars</div></div>
+            <div class="mini"><div class="m-lbl">Biggest Dues</div><div class="m-val">₹6,250</div><div class="m-sub">Ramesh Verma</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STOCK & SUPPLIERS ================= -->
+    <section class="panel" id="panel-stock">
+      <div class="panel-head">
+        <h2>Stock &amp; Suppliers</h2>
+        <span class="sub">· What to reorder, what's expiring, and what you owe distributors</span>
+        <div class="spacer"></div>
+        <div class="exports">
+          <button class="exp csv" data-export="csv" data-report="Stock and Suppliers"><span class="ic">⤓</span> CSV</button>
+          <button class="exp pdf" data-export="pdf" data-report="Stock and Suppliers"><span class="ic">⎙</span> PDF</button>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="top"><div class="ico i-green">📦</div><div class="lbl">Stock Value</div></div><div class="val">₹3,86,000</div><div class="delta up">1,240 SKUs tracked</div></div>
+        <div class="kpi"><div class="top"><div class="ico i-rose">⚠</div><div class="lbl">Reorder Now</div></div><div class="val">23</div><div class="delta down">9 out · 14 low</div></div>
+        <div class="kpi"><div class="top"><div class="ico i-amber">📅</div><div class="lbl">Near Expiry</div></div><div class="val">14</div><div class="delta warn">≤30 days · ₹6,840</div></div>
+        <div class="kpi"><div class="top"><div class="ico i-violet">⏳</div><div class="lbl">Supplier Dues</div></div><div class="val">₹1,18,400</div><div class="delta warn">across 5 distributors</div></div>
+      </div>
+
+      <div class="grid g-stock">
+        <!-- Reorder list -->
+        <div class="card">
+          <div class="ch"><h3>Reorder List</h3><span class="tag danger">23 items</span></div>
+          <div class="card-scroll">
+            <table>
+              <thead><tr><th>Product</th><th class="num">In Stock</th><th class="num">Min</th><th class="num">Order Qty</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Aashirvaad Atta 5kg</td><td class="num neg">0</td><td class="num muted">12</td><td class="num pos">30</td><td><span class="st danger">Out</span></td></tr>
+                <tr><td>Amul Butter 500g</td><td class="num neg">0</td><td class="num muted">10</td><td class="num pos">24</td><td><span class="st danger">Out</span></td></tr>
+                <tr><td>Fortune Oil 1L</td><td class="num neg">2</td><td class="num muted">15</td><td class="num pos">36</td><td><span class="st danger">Out</span></td></tr>
+                <tr><td>Tata Salt 1kg</td><td class="num warn">6</td><td class="num muted">20</td><td class="num pos">40</td><td><span class="st warnp">Low</span></td></tr>
+                <tr><td>Red Label Tea 500g</td><td class="num warn">4</td><td class="num muted">12</td><td class="num pos">24</td><td><span class="st warnp">Low</span></td></tr>
+                <tr><td>Surf Excel 1kg</td><td class="num warn">5</td><td class="num muted">10</td><td class="num pos">20</td><td><span class="st warnp">Low</span></td></tr>
+                <tr><td>Colgate 200g</td><td class="num warn">7</td><td class="num muted">15</td><td class="num pos">24</td><td><span class="st warnp">Low</span></td></tr>
+                <tr><td>Maggi Noodles 12-pk</td><td class="num warn">8</td><td class="num muted">18</td><td class="num pos">36</td><td><span class="st warnp">Low</span></td></tr>
+                <tr><td>Bisleri 1L (case)</td><td class="num neg">1</td><td class="num muted">8</td><td class="num pos">20</td><td><span class="st danger">Out</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Near expiry -->
+        <div class="card">
+          <div class="ch"><h3>Near Expiry</h3><span class="tag">clear or return</span></div>
+          <div class="card-scroll">
+            <table>
+              <thead><tr><th>Product</th><th class="num">Qty</th><th class="num">Expiry</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td>Amul Curd 400g</td><td class="num">9</td><td class="num neg">3 days</td><td><span class="st danger">Discount</span></td></tr>
+                <tr><td>Brown Bread</td><td class="num">6</td><td class="num neg">2 days</td><td><span class="st danger">Discount</span></td></tr>
+                <tr><td>Britannia Cake</td><td class="num">12</td><td class="num warn">11 days</td><td><span class="st warnp">Return</span></td></tr>
+                <tr><td>Real Juice 1L</td><td class="num">8</td><td class="num warn">18 days</td><td><span class="st warnp">Return</span></td></tr>
+                <tr><td>Yakult (pack)</td><td class="num">5</td><td class="num warn">9 days</td><td><span class="st warnp">Discount</span></td></tr>
+                <tr><td>Paneer 200g</td><td class="num">7</td><td class="num neg">4 days</td><td><span class="st danger">Discount</span></td></tr>
+                <tr><td>Cornflakes 250g</td><td class="num">4</td><td class="num warn">22 days</td><td><span class="st warnp">Return</span></td></tr>
+                <tr><td>Flavoured Milk</td><td class="num">10</td><td class="num warn">15 days</td><td><span class="st warnp">Discount</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Supplier dues -->
+        <div class="card">
+          <div class="ch"><h3>Supplier Payments</h3><span class="tag">₹1,18,400</span></div>
+          <div class="card-scroll">
+            <div class="alist">
+              <div class="arow a">
+                <div class="aico">🏭</div>
+                <div class="atxt"><b>Britannia Distributor</b><span>Due in 3 days · 18 Jun</span></div>
+                <div class="aval">₹42,000<small>pay</small></div>
+              </div>
+              <div class="arow a">
+                <div class="aico">🏭</div>
+                <div class="atxt"><b>HUL Wholesale</b><span>Due in 6 days · 21 Jun</span></div>
+                <div class="aval">₹31,500<small>pay</small></div>
+              </div>
+              <div class="arow">
+                <div class="aico">🏭</div>
+                <div class="atxt"><b>Amul Agency</b><span>Due in 9 days · 24 Jun</span></div>
+                <div class="aval">₹22,400<small>pay</small></div>
+              </div>
+              <div class="arow">
+                <div class="aico">🏭</div>
+                <div class="atxt"><b>ITC Foods</b><span>Due in 12 days · 27 Jun</span></div>
+                <div class="aval">₹14,200<small>pay</small></div>
+              </div>
+              <div class="arow g">
+                <div class="aico">✓</div>
+                <div class="atxt"><b>Tata Consumer</b><span>Paid · 10 Jun</span></div>
+                <div class="aval">₹8,300<small>cleared</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GST & SALES ================= -->
     <section class="panel" id="panel-gst">
       <div class="panel-head">
-        <h2>GST Filing Report</h2>
+        <h2>GST &amp; Sales Report</h2>
         <span class="sub">· GSTR-1 / GSTR-3B ready · GSTIN 27ABCDE1234F1Z5</span>
         <span class="gst-note">Filing period: May 2026</span>
         <div class="spacer"></div>
@@ -479,7 +563,7 @@
         <div class="kpi"><div class="top"><div class="ico i-green">₹</div><div class="lbl">Taxable Value</div></div><div class="val">₹9,49,706</div><div class="delta up">net of returns &amp; discounts</div></div>
         <div class="kpi"><div class="top"><div class="ico i-violet">%</div><div class="lbl">Total Tax</div></div><div class="val">₹1,49,034</div><div class="delta up">CGST+SGST+IGST</div></div>
         <div class="kpi"><div class="top"><div class="ico i-blue">🧾</div><div class="lbl">Invoices</div></div><div class="val">4,230</div><div class="delta up">B2B 184 · B2C 4,046</div></div>
-        <div class="kpi"><div class="top"><div class="ico i-amber">⇄</div><div class="lbl">Net Tax Payable</div></div><div class="val">₹1,12,560</div><div class="delta up">after ITC ₹36,474</div></div>
+        <div class="kpi"><div class="top"><div class="ico i-amber">⇄</div><div class="lbl">Net Tax Payable</div></div><div class="val">₹1,12,560</div><div class="delta warn">file by 11 Jun · after ITC ₹36,474</div></div>
       </div>
 
       <div class="grid g-gst">
@@ -493,10 +577,10 @@
             <div class="tax-line"><span class="lab">Input Tax Credit (ITC)</span><span class="amt">− ₹36,474</span></div>
             <div class="tax-line total"><span class="lab">Net Tax Payable</span><span class="amt">₹1,12,560</span></div>
           </div>
-          <div class="ch" style="margin:13px 0 8px"><h3>B2B vs B2C Supplies</h3></div>
-          <div class="split-bar"><i style="width:22%;background:var(--blue)"></i><i style="width:78%;background:var(--primary)"></i></div>
-          <div class="row-line"><span class="k"><span class="sw" style="background:var(--blue);width:10px;height:10px;border-radius:3px;display:inline-block"></span>B2B (registered)</span><span class="v">₹2,08,935 · 22%</span></div>
-          <div class="row-line"><span class="k"><span class="sw" style="background:var(--primary);width:10px;height:10px;border-radius:3px;display:inline-block"></span>B2C (consumers)</span><span class="v">₹7,40,771 · 78%</span></div>
+          <div class="ch" style="margin:13px 0 8px"><h3>Monthly Sales Split</h3></div>
+          <div class="split-bar"><i style="width:56%;background:var(--blue)"></i><i style="width:44%;background:var(--primary)"></i></div>
+          <div class="row-line"><span class="k"><span class="sw" style="background:var(--blue);width:10px;height:10px;border-radius:3px;display:inline-block"></span>Offline counter</span><span class="v">₹6,12,540 · 56%</span></div>
+          <div class="row-line"><span class="k"><span class="sw" style="background:var(--primary);width:10px;height:10px;border-radius:3px;display:inline-block"></span>Online orders</span><span class="v">₹4,86,200 · 44%</span></div>
         </div>
 
         <!-- Tax-rate slabs -->
@@ -547,9 +631,9 @@
   <footer class="footer">
     <span>Hyppin Seller Reports</span><span class="dotsep"></span>
     <span>Currency: INR (₹)</span><span class="dotsep"></span>
-    <span>Last synced: 15 Jun 2026, 10:42 AM</span>
+    <span>Last synced: 15 Jun 2026, 6:40 PM</span>
     <span class="spacer"></span>
-    <span id="foot-tab">Viewing: Online Store Report</span>
+    <span id="foot-tab">Viewing: Today's Report</span>
   </footer>
 
   <div class="toast" id="toast"><span class="ok">✓</span><span id="toast-msg">Exported</span></div>
@@ -560,7 +644,7 @@
   const tabs = document.querySelectorAll('.tab');
   const panels = document.querySelectorAll('.panel');
   const footTab = document.getElementById('foot-tab');
-  const labels = {online:'Online Store Report', offline:'Offline Store Report', full:'Full Store Report', gst:'GST Filing Report'};
+  const labels = {today:"Today's Report", udhaar:'Udhaar Khata', stock:'Stock & Suppliers', gst:'GST & Sales Report'};
   tabs.forEach(t => t.addEventListener('click', () => {
     tabs.forEach(x => x.classList.remove('active'));
     panels.forEach(p => p.classList.remove('active'));
@@ -581,6 +665,11 @@
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
   }
 
+  // ---- Reminder buttons (udhaar / quick actions) ----
+  document.querySelectorAll('.remind').forEach(b => {
+    b.addEventListener('click', () => showToast('Payment reminder sent on WhatsApp'));
+  });
+
   // ---- Export: build CSV from the active panel's tables + KPIs ----
   function activePanel(){ return document.querySelector('.panel.active'); }
 
@@ -588,7 +677,7 @@
     const rows = [];
     rows.push(['Hyppin Seller Report', reportName]);
     rows.push(['Store', 'Sharma Kirana & General Store']);
-    rows.push(['Period', '01 May - 31 May 2026']);
+    rows.push(['Generated', '15 Jun 2026']);
     rows.push([]);
     // KPIs
     rows.push(['Key Metrics']);
@@ -630,7 +719,7 @@
       const report = btn.dataset.report;
       if(type === 'csv'){
         const csv = buildCSV(activePanel(), report);
-        const fname = 'Hyppin_' + report.replace(/\s+/g,'_') + '_May2026.csv';
+        const fname = 'Hyppin_' + report.replace(/\s+/g,'_') + '_Jun2026.csv';
         download(fname, csv);
         showToast(report + ' report exported as CSV');
       } else {
